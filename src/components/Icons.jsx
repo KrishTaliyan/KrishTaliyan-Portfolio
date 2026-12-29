@@ -33,19 +33,6 @@ export const MailIcon = (p) => (
   </Svg>
 )
 
-export const PhoneIcon = (p) => (
-  <Svg {...p}>
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
-  </Svg>
-)
-
-export const PinIcon = (p) => (
-  <Svg {...p}>
-    <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
-    <circle cx="12" cy="10" r="2.5" />
-  </Svg>
-)
-
 export const ArrowUpRight = (p) => (
   <Svg {...p}>
     <path d="M7 17 17 7M8 7h9v9" />
@@ -95,14 +82,20 @@ export const CloseIcon = (p) => (
   </Svg>
 )
 
-export const TrophyIcon = (p) => (
+export const PlayIcon = (p) => (
   <Svg {...p}>
-    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />
+    <path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" />
   </Svg>
 )
 
-export const CodeIcon = (p) => (
+export const PauseIcon = (p) => (
   <Svg {...p}>
-    <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
+    <path d="M8 5v14M16 5v14" strokeWidth="3" />
+  </Svg>
+)
+
+export const ArrowRight = (p) => (
+  <Svg {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
   </Svg>
 )

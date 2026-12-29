@@ -4,25 +4,20 @@ import { prefersReducedMotion } from '../hooks'
 
 /**
  * One smooth-scroll engine (Lenis) + one requestAnimationFrame loop for the
- * whole site. Components that react to scroll (parallax, stacking cards,
- * timeline fill…) subscribe with `useScrollFrame` instead of adding their own
- * scroll listeners, so everything updates in the same frame.
+ * whole site. Components that react to scroll (parallax, navbar)
+ * subscribe with `useScrollFrame` instead of adding their own scroll listeners, so everything updates in the same frame.
  */
 
 let lenis = null
 const subscribers = new Set()
-const NAV_OFFSET = -76
-
-export const getLenis = () => lenis
+// Sections have their own top padding, so stop just above them.
+const GAP = 16
 
 export function initSmoothScroll() {
   if (!prefersReducedMotion()) {
     lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.14, // close to native: smooth, without lagging behind the wheel
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
     })
   }
 
@@ -52,6 +47,10 @@ export function initSmoothScroll() {
     e.preventDefault()
     scrollToId(id)
     history.replaceState(null, '', `#${id}`)
+    // Move keyboard focus with the page, so the next Tab continues from the section.
+    const target = document.getElementById(id)
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
   }
   document.addEventListener('click', onClick)
 
@@ -66,17 +65,20 @@ export function initSmoothScroll() {
 export function scrollToId(id, { immediate = false } = {}) {
   const el = document.getElementById(id)
   if (!el) return
-  const offset = id === 'home' ? 0 : NAV_OFFSET
+  document.documentElement.classList.add('render-all')
+  lenis?.resize()
   if (lenis) {
-    lenis.scrollTo(id === 'home' ? 0 : el, { offset, immediate, duration: 1.6 })
+    // Lenis already subtracts the page's scroll-padding-top, so add it back.
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    lenis.scrollTo(id === 'home' ? 0 : el, { offset: padding - GAP, immediate, duration: 0.9 })
   } else {
-    const top = el.getBoundingClientRect().top + window.scrollY + offset
+    const top = el.getBoundingClientRect().top + window.scrollY - GAP
     window.scrollTo({ top: id === 'home' ? 0 : top, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' })
   }
 }
 
 export function lockScroll(locked) {
-  if (lenis) locked ? lenis.stop() : lenis.start()
+  if (lenis) lenis[locked ? 'stop' : 'start']()
   document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
 

@@ -1,38 +1,54 @@
-# Krish Taliyan — Portfolio
+# Krish Taliyan: Portfolio
 
-Personal portfolio built with **React 19 + Vite + Tailwind CSS**, deployed to GitHub Pages at
+Personal portfolio built with **React 19, Vite and Tailwind CSS**, deployed to GitHub Pages at
 **https://krishtaliyan.github.io/KrishTaliyan-Portfolio/**.
-
-## Highlights
-
-- **Buttery smooth scrolling** with [Lenis](https://github.com/darkroomengineering/lenis); every `#section` link glides into place
-- Intro preloader (once per visit), word-by-word heading reveals, parallax hero, magnetic buttons, custom cursor
-- Interactive particle-constellation hero, typewriter role line, animated stat counters
-- **Interactive terminal** — visitors can type `help`, `whoami`, `skills`, `projects`, `contact`, `resume`, `goto projects`…
-- Featured projects **stack and pin** as you scroll, with real screenshots of each live site
-- Skills marquee that leans with scroll speed, timeline that fills as you scroll, scroll-driven "Let's work together" banner
-- Certificate lightbox, copy-to-clipboard contact details, contact form that opens the visitor's email app
-- Auto-hiding navbar with sliding active pill, scroll progress bar, back-to-top ring
-- Respects `prefers-reduced-motion` (animations and smooth scroll switch off)
 
 ## Editing content
 
-All text, links, projects and certificates live in **`src/data.js`** — edit that file, no component changes needed.
-Images, project screenshots (`public/projects/`) and the resume PDF live in `public/`.
+| What | Where |
+| --- | --- |
+| Profile, projects, skills, timeline, certificates | `src/data.js` |
+| Case study text | `src/caseStudies.js` |
+| Resume | `public/Krish_Taliyan_Resume.pdf` |
+| Screenshots and demo loops | `public/media/` |
+
+Content still to be filled in is written as `todo('…')` and shows as an amber TODO on the page.
+Find them all with `git grep -nE "todo\('|draft: true|web3formsKey = ''" src`.
+
+### Contact form
+
+The form sends through [Web3Forms](https://web3forms.com). Get a free access key and paste it into
+`web3formsKey` in `src/data.js`. The key is meant to be public. While it is empty, the form opens the
+visitor's email app instead.
+
+### Images
+
+Images are WebP at several widths, named `<name>-<width>.webp`. Desktop screenshots need 640, 1040 and
+1600 px wide versions (16:10). Phone screenshots need 260 and 520 px (390 × 844).
+
+Below 1024 px the hero shows `hero-480/800/1200.webp`, one picture of the desktop composition, because the
+live 3D version is slow on phones. If the OpsRelay or Krikbuzz screenshots change, capture the desktop hero
+again with a transparent background (5:4) and replace those three files.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173/KrishTaliyan-Portfolio/
-npm run build      # production build into dist/
+npm run build      # production build in dist/
 npm run preview    # serve the production build
+npm run lint
 ```
 
-## Deploying to GitHub Pages
+## How the build works
 
-Deployment is automatic via `.github/workflows/deploy.yml`: every push to `main` builds the site and publishes `dist/`.
+`npm run build` builds the site, then `scripts/prerender.js` writes real HTML for the home page, each case
+study (`/work/<slug>/`) and the 404 page, plus `sitemap.xml`. That is why case studies open directly and
+survive a refresh on GitHub Pages.
 
-One-time setup in the GitHub repo: **Settings → Pages → Build and deployment → Source: _GitHub Actions_**.
+## Deploying
 
-> The `base` in `vite.config.js` must match the repository name (`/KrishTaliyan-Portfolio/`). If the repo is renamed, update it.
+Every push to `main` builds and publishes the site with `.github/workflows/deploy.yml`.
+
+> The repository name appears in `base` in `vite.config.js`, `base` in `scripts/prerender.js` and `siteUrl`
+> in `src/data.js`. Update all three if the repository is renamed.

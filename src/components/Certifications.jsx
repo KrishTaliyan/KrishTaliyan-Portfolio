@@ -1,85 +1,77 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { certifications } from '../data'
 import { lockScroll } from '../lib/scroll'
-import { CloseIcon } from './Icons'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
+import { ArrowUpRight, CloseIcon } from './Icons'
+import { Img } from './Media'
+
+const cert = { widths: [240, 1000], width: 1000, height: 720 }
 
 export default function Certifications() {
+  const dialog = useRef(null)
   const [open, setOpen] = useState(null)
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(null)
-    window.addEventListener('keydown', onKey)
+  // A native <dialog> keeps focus inside, closes on Escape and returns focus afterwards.
+  const show = (c) => {
+    setOpen(c)
+    dialog.current.showModal()
     lockScroll(true)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      lockScroll(false)
-    }
-  }, [open])
+  }
 
   return (
-    <section id="certifications" className="section">
+    <section id="certifications" className="py-16" aria-labelledby="certs-title">
       <div className="container-x">
-        <SectionHeading index="05" eyebrow="Certifications" title="Always" highlight="levelling up">
-          Click any certificate to view it full size.
-        </SectionHeading>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {certifications.map((c, i) => (
-            <Reveal key={c.title} delay={i * 120}>
+        <h2 id="certs-title" className="text-2xl font-semibold tracking-tight text-white">
+          Certifications
+        </h2>
+        <ul className="mt-6 grid gap-x-8 gap-y-5 border-t border-white/10 pt-6 md:grid-cols-3">
+          {certifications.map((c) => (
+            <li key={c.title} className="flex items-start gap-4">
               <button
-                onClick={() => setOpen(c)}
-                className="glass group flex h-full w-full flex-col overflow-hidden text-left transition duration-300 hover:-translate-y-1 hover:border-mint-400/30"
+                type="button"
+                onClick={() => show(c)}
+                aria-label={`View certificate: ${c.title}`}
+                className="w-24 shrink-0 overflow-hidden rounded-md border border-white/15 transition hover:border-white/50"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/5">
-                  <img
-                    src={c.image}
-                    alt={`${c.title} certificate`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent" />
-                  <span className="absolute right-3 top-3 rounded-full bg-ink-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-300 opacity-0 transition group-hover:opacity-100">
-                    View ↗
-                  </span>
-                </div>
-                <div className="flex-1 p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-mint-300">{c.issuer}</p>
-                  <h3 className="mt-1.5 text-lg font-semibold text-white">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{c.body}</p>
-                </div>
+                <Img src={c.image} {...cert} sizes="96px" alt="" className="block aspect-[4/3] h-auto w-full object-cover" />
               </button>
-            </Reveal>
+              <div>
+                <h3 className="text-sm font-semibold leading-snug text-white">{c.title}</h3>
+                <p className="mt-1 text-sm text-slate-400">
+                  {c.issuer} · {c.date}
+                </p>
+                {c.verify && (
+                  <a href={c.verify} target="_blank" rel="noreferrer" className="link min-h-9">
+                    <span>
+                      Verify<span className="sr-only"> {c.title}</span>
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[60] grid place-items-center bg-ink-950/85 p-4 backdrop-blur-sm [animation:fadeIn_.25s]"
-          onClick={() => setOpen(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${open.title} certificate`}
-        >
-          <div className="relative max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <img src={open.image} alt={`${open.title} certificate`} className="max-h-[80vh] w-auto rounded-xl border border-white/10 shadow-2xl" />
-            <p className="mt-3 text-center text-sm text-slate-400">
-              <span className="text-white">{open.title}</span> · {open.issuer}
-            </p>
-            <button
-              onClick={() => setOpen(null)}
-              className="absolute -right-3 -top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-ink-950 shadow-lg"
-              aria-label="Close"
-              autoFocus
-            >
+      <dialog
+        ref={dialog}
+        onClose={() => {
+          lockScroll(false)
+          setOpen(null)
+        }}
+        onClick={(e) => e.target === e.currentTarget && dialog.current.close()}
+        aria-label={open ? `${open.title} certificate` : 'Certificate'}
+        className="m-auto max-w-[min(92vw,56rem)] bg-transparent p-0 backdrop:bg-black/85"
+      >
+        {open && (
+          <div className="relative">
+            <Img src={open.image} {...cert} sizes="900px" alt={`${open.title} certificate, ${open.issuer}`} className="block h-auto max-h-[85vh] w-full rounded-lg object-contain" />
+            <button type="button" onClick={() => dialog.current.close()} aria-label="Close" className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-black/85 text-white">
               <CloseIcon className="h-5 w-5" />
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   )
 }

@@ -5,8 +5,40 @@
 @tailwind utilities;
 
 @layer base {
+  @font-face {
+    font-family: 'Sora';
+    src: url('/fonts/sora.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+  }
+  /* System fonts resized to match Sora, so text does not jump when Sora arrives. */
+  @font-face {
+    font-family: 'Sora Fallback';
+    src: local('Arial'), local('Roboto');
+    font-weight: 100 500;
+    size-adjust: 113.9%;
+    ascent-override: 85.2%;
+    descent-override: 25.5%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: 'Sora Fallback';
+    src: local('Arial Bold'), local('Roboto Bold');
+    font-weight: 600 800;
+    size-adjust: 107.1%;
+    ascent-override: 90.6%;
+    descent-override: 27.1%;
+    line-gap-override: 0%;
+  }
   html {
     scroll-padding-top: 5rem;
+    background: #07080c;
   }
   body {
     @apply bg-ink-950 font-sans text-slate-300 antialiased;
@@ -15,298 +47,153 @@
     @apply bg-mint-400/30 text-white;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-mint-400 ring-offset-2 ring-offset-ink-950;
+    @apply rounded-md outline outline-2 outline-offset-4 outline-mint-300;
   }
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
   }
   .section {
-    @apply relative py-24 sm:py-32;
-  }
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.25em] text-mint-400;
+    @apply relative py-16 sm:py-24;
   }
   .heading {
-    @apply mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl;
+    @apply text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl;
   }
+  .lede {
+    @apply max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg;
+  }
+  /* The gradient appears in three places only: the name, the main button and the KT mark. */
   .gradient-text {
     @apply bg-gradient-to-r from-mint-300 via-mint-400 to-iris-400 bg-clip-text text-transparent;
   }
-  .glass {
-    @apply rounded-2xl border border-white/[0.07] bg-white/[0.03] backdrop-blur-md;
-  }
-  .chip {
-    @apply rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300;
+  .panel {
+    @apply rounded-3xl border border-white/[0.08] bg-ink-900;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200;
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-mint-400 to-iris-400 text-ink-950 shadow-[0_0_30px_-6px] shadow-mint-400/60 hover:-translate-y-0.5 hover:shadow-[0_0_40px_-4px] hover:shadow-iris-400/70;
+    @apply btn bg-gradient-to-r from-mint-400 to-iris-400 text-ink-950 hover:brightness-110;
   }
   .btn-ghost {
-    @apply btn border border-white/15 text-white hover:-translate-y-0.5 hover:border-mint-400/60 hover:bg-mint-400/10;
+    @apply btn border border-white/20 text-white hover:border-white/50 hover:bg-white/5;
+  }
+  .btn-accent {
+    @apply btn text-ink-950 hover:brightness-110;
+    background: var(--accent);
+  }
+  .link {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white;
   }
 }
 
-/* Scroll-reveal: elements start hidden and slide in when they enter the viewport */
-.reveal {
+/* Reveal: hidden only when JavaScript is on, and fully visible within 280ms. */
+.js .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(14px);
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--delay, 0ms);
+    opacity 0.28s ease-out,
+    transform 0.28s ease-out;
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Spotlight card: a soft glow follows the cursor (position set from JS) */
-.spotlight {
-  position: relative;
-  isolation: isolate;
+/* Skip layout and paint for sections that are far off screen, so the page starts faster.
+   scrollToId() adds .render-all first, because a jump needs every section's real height. */
+html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > article) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
-.spotlight::before {
-  content: '';
+
+/* Background: one soft glow at the top of the page, plus light grain. */
+.glow {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.4s;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(52, 211, 153, 0.13),
-    transparent 45%
-  );
+  inset: 0 0 auto;
+  height: 60rem;
+  pointer-events: none;
+  background:
+    radial-gradient(50rem 34rem at 12% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(56rem 38rem at 88% 22%, rgba(16, 185, 129, 0.14), transparent 70%);
 }
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Subtle grid texture behind sections */
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-.noise::after {
-  content: '';
+.grain {
+  display: none;
   position: fixed;
   inset: 0;
+  z-index: 60;
   pointer-events: none;
-  z-index: 100;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  background: url('/media/grain.png');
 }
 
-.terminal-scroll::-webkit-scrollbar {
-  width: 6px;
+@media (min-width: 1024px) {
+  .grain {
+    display: block;
+  }
 }
-.terminal-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+
+/* ---------- Hero ---------- */
+.hero-title {
+  font-size: clamp(2.35rem, min(4.5vw, 8vh), 4.35rem);
+  line-height: 1.06;
+}
+@media (max-width: 1023px) {
+  .hero-title {
+    font-size: clamp(2.35rem, 8.4vw, 4.2rem);
+  }
+}
+/* The live 3D stage is shown from 1024px up. Smaller screens use one flat picture of it. */
+.hero-stage {
+  perspective: 1900px;
+}
+.hero-plane {
+  transform: rotateY(-15deg) rotateX(7deg) rotateZ(2.5deg);
+  transform-style: preserve-3d;
+}
+.hero-layer {
+  position: absolute;
+  transform: translateZ(var(--z, 0));
+}
+/* Entrance: the text rises and the screens land one after another. */
+@media (min-width: 1024px) {
+  .hero-text > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-layer > * {
+    animation: land 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translate3d(50px, 70px, 0);
+  }
+}
+
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
   }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes slideUpIn {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* ---------- Split-word heading reveal ---------- */
-.split-w {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-.split-w > span {
-  display: inline-block;
-  transform: translateY(110%) rotate(4deg);
-  transform-origin: left bottom;
-  transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-.split.is-visible .split-w > span {
-  transform: none;
-}
-
-/* ---------- Custom cursor ---------- */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-html.has-cursor input,
-html.has-cursor textarea {
-  cursor: text !important;
-}
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 95;
-  pointer-events: none;
-  opacity: 0;
-  display: none;
-}
-html.has-cursor .cursor-dot,
-html.has-cursor .cursor-ring {
-  display: block;
-}
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 999px;
-  background: #34d399;
-  transition: opacity 0.3s;
-}
-.cursor-ring {
-  width: 0;
-  height: 0;
-  transition: opacity 0.3s;
-}
-.cursor-ring::before {
-  content: '';
-  position: absolute;
-  left: -18px;
-  top: -18px;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.35s,
-    border-color 0.35s;
-}
-.cursor-ring.is-hover::before {
-  transform: scale(1.6);
-  border-color: rgba(52, 211, 153, 0.7);
-  background: rgba(52, 211, 153, 0.08);
-}
-.cursor-ring.has-label::before {
-  transform: scale(2.6);
-  border-color: transparent;
-  background: linear-gradient(135deg, #34d399, #a78bfa);
-}
-.cursor-ring.is-field::before {
-  transform: scale(0.4);
-  opacity: 0;
-}
-.cursor-ring.is-down::before {
-  transform: scale(0.8);
-}
-.cursor-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -50%);
-  font: 600 11px/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.05em;
-  color: #07080c;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.cursor-ring.has-label .cursor-label {
-  opacity: 1;
-}
-
-/* ---------- Hero entrance (starts once the preloader lifts) ---------- */
-.hero-in {
-  opacity: 0;
-}
-.is-ready .hero-in {
-  animation: fadeUp 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--d, 0ms) forwards;
-}
-.is-ready .hero-in-scale {
-  animation: fadeIn 1.4s cubic-bezier(0.2, 0.75, 0.2, 1) var(--d, 0ms) forwards;
-}
-
-/* Scroll-velocity skew for marquees */
-.velocity-skew {
-  transform: skewX(var(--skew, 0deg));
-  transition: transform 0.25s ease-out;
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .split-w > span {
-    transform: none;
-    transition: none;
-  }
-  .hero-in {
-    opacity: 1;
-  }
-}
-
-.timeline-dot.is-lit {
-  border-color: rgba(52, 211, 153, 0.6);
-  transform: scale(1.15);
-}
-.timeline-dot.is-lit > span {
-  background: #34d399;
-  box-shadow: 0 0 14px #34d399;
-}
-
-@keyframes scrollHint {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
+    animation: none !important;
+    transition: none !important;
   }
 }
