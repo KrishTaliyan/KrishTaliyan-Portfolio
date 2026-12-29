@@ -12,6 +12,13 @@
     font-display: swap;
   }
   @font-face {
+    font-family: 'Archivo';
+    src: url('/fonts/archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+  @font-face {
     font-family: 'JetBrains Mono';
     src: url('/fonts/jetbrains-mono.woff2') format('woff2');
     font-weight: 100 800;
@@ -42,6 +49,9 @@
   }
   body {
     @apply bg-ink-950 font-sans text-slate-300 antialiased;
+    /* Seen only when WebGL is missing. Otherwise the animated background covers it. */
+    background-image: radial-gradient(70rem 40rem at 80% 10rem, rgba(139, 92, 255, 0.16), transparent 70%);
+    background-repeat: no-repeat;
   }
   ::selection {
     @apply bg-mint-400/30 text-white;
@@ -59,23 +69,25 @@
     @apply relative py-16 sm:py-24;
   }
   .heading {
-    @apply text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl;
+    @apply text-balance text-4xl text-white sm:text-6xl;
+    font-family: Archivo, 'Sora Fallback', sans-serif;
+    font-stretch: 125%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .contact-heading {
+    font-size: clamp(4.5rem, 11vw, 7.5rem);
+    line-height: 0.95;
   }
   .lede {
     @apply max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg;
-  }
-  /* The gradient appears in three places only: the name, the main button and the KT mark. */
-  .gradient-text {
-    @apply bg-gradient-to-r from-mint-300 via-mint-400 to-iris-400 bg-clip-text text-transparent;
   }
   .panel {
     @apply rounded-3xl border border-white/[0.08] bg-ink-900;
   }
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200;
-  }
-  .btn-primary {
-    @apply btn bg-gradient-to-r from-mint-400 to-iris-400 text-ink-950 hover:brightness-110;
   }
   .btn-ghost {
     @apply btn border border-white/20 text-white hover:border-white/50 hover:bg-white/5;
@@ -109,77 +121,6 @@ html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > art
   contain-intrinsic-size: auto 900px;
 }
 
-/* Background: one soft glow at the top of the page, plus light grain. */
-.glow {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 60rem;
-  pointer-events: none;
-  background:
-    radial-gradient(50rem 34rem at 12% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
-    radial-gradient(56rem 38rem at 88% 22%, rgba(16, 185, 129, 0.14), transparent 70%);
-}
-.grain {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.35;
-  background: url('/media/grain.png');
-}
-
-@media (min-width: 1024px) {
-  .grain {
-    display: block;
-  }
-}
-
-/* ---------- Hero ---------- */
-.hero-title {
-  font-size: clamp(2.35rem, min(4.5vw, 8vh), 4.35rem);
-  line-height: 1.06;
-}
-@media (max-width: 1023px) {
-  .hero-title {
-    font-size: clamp(2.35rem, 8.4vw, 4.2rem);
-  }
-}
-/* The live 3D stage is shown from 1024px up. Smaller screens use one flat picture of it. */
-.hero-stage {
-  perspective: 1900px;
-}
-.hero-plane {
-  transform: rotateY(-15deg) rotateX(7deg) rotateZ(2.5deg);
-  transform-style: preserve-3d;
-}
-.hero-layer {
-  position: absolute;
-  transform: translateZ(var(--z, 0));
-}
-/* Entrance: the text rises and the screens land one after another. */
-@media (min-width: 1024px) {
-  .hero-text > * {
-    animation: rise 0.6s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
-    animation-delay: var(--d, 0ms);
-  }
-  .hero-layer > * {
-    animation: land 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
-    animation-delay: var(--d, 0ms);
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(18px);
-  }
-}
-@keyframes land {
-  from {
-    opacity: 0;
-    transform: translate3d(50px, 70px, 0);
-  }
-}
-
 .terminal-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
@@ -190,10 +131,108 @@ html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > art
     opacity: 1;
     transform: none;
   }
+  .rise {
+    transform: none;
+  }
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Animated background ---------- */
+.signal-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* Keeps text readable where threads pass behind it. */
+.text-shade::before {
+  content: '';
+  position: absolute;
+  inset: -2.5rem -4rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 6, 11, 0.82), rgba(5, 6, 11, 0.6) 55%, transparent);
+}
+
+/* Screens lie back as they arrive and stand up as they reach the middle. Set by <Rise>. */
+.rise {
+  transform-origin: 50% 100%;
+  transform: perspective(1400px) rotateX(calc(var(--r, 0) * 34deg)) scale(calc(1 - var(--r, 0) * 0.12));
+}
+
+/* ---------- New hero ---------- */
+.display {
+  font-family: Archivo, 'Sora Fallback', sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.hero-name {
+  /* 10rem is the largest size at which the full name fits the page width on one line. */
+  font-size: min(11.8vw, 22svh, 10rem);
+  white-space: nowrap;
+  animation: widen 0.9s cubic-bezier(0.16, 0.9, 0.2, 1);
+}
+@media (max-width: 639px) {
+  .hero-name {
+    font-size: 20vw;
+  }
+}
+@keyframes widen {
+  from {
+    font-stretch: 75%;
+  }
+}
+.hero-pick {
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-pick[aria-current='true'] {
+  color: var(--accent);
+  transform: translateX(0.5rem);
+}
+.stage {
+  perspective: 1500px;
+}
+.stage-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(4%, 5%, -160px) rotateY(-26deg) rotateX(8deg);
+  transition: opacity 0.35s, transform 0.75s cubic-bezier(0.16, 0.9, 0.2, 1), visibility 0s 0.35s;
+}
+.stage-item[data-on='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: rotateY(calc(-13deg + var(--mx, 0) * 7deg)) rotateX(calc(5deg - var(--my, 0) * 5deg));
+  transition: opacity 0.35s, transform 0.75s cubic-bezier(0.16, 0.9, 0.2, 1), visibility 0s;
+}
+.flow li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent2);
+  opacity: 0;
+  animation: flow-step 5s infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+@keyframes flow-step {
+  0%, 22% { opacity: 0; }
+  4%, 16% { opacity: 1; }
 }

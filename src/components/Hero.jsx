@@ -1,12 +1,11 @@
+import { useRef, useState } from 'react'
 import { featured, profile } from '../data'
+import { previewScene } from '../lib/scene'
+import Flow from './Flow'
 import { ArrowDown, DownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from './Icons'
-import { Browser, DesktopShot, Img, Parallax, Phone, PhoneShot } from './Media'
-import Todo from './Todo'
+import { Browser, DesktopShot, Phone, PhoneShot } from './Media'
 
-const [opsrelay, krikbuzz] = featured
-
-const SMALL = '(max-width: 1023px)'
-const LARGE = '(min-width: 1024px)'
+const [firstName, lastName] = profile.name.split(' ')
 
 const socials = [
   { href: profile.github, icon: GithubIcon, label: 'GitHub' },
@@ -14,109 +13,110 @@ const socials = [
   { href: `mailto:${profile.email}`, icon: MailIcon, label: 'Email' },
 ]
 
-export default function Hero() {
+function StageItem({ p, eager }) {
+  const sizes = '(min-width: 768px) 50vw, 92vw'
+  if (p.flow) return <Flow steps={p.flow} className="h-full content-center" />
+  if (p.phones)
+    return (
+      <div className="flex h-full items-center justify-center gap-[5%]">
+        {p.phones.map((src, i) => (
+          <Phone key={src} className={`w-[31%] ${i ? 'mt-[9%]' : '-mt-[4%]'}`}>
+            <PhoneShot src={src} alt={i ? 'NearBitez restaurant list' : 'NearBitez home screen'} sizes="16vw" />
+          </Phone>
+        ))}
+      </div>
+    )
   return (
-    <section id="home" className="relative overflow-hidden pb-16 pt-24 lg:flex lg:pt-20 lg:min-h-[min(100svh,60rem)] lg:items-center lg:pb-8">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.12fr] lg:gap-10">
-        <div className="hero-text relative z-10">
-          <p className="flex items-center gap-2.5 text-sm font-medium text-slate-300">
-            <span className="h-2 w-2 rounded-full bg-mint-400" aria-hidden="true" />
-            {profile.openTo}
-          </p>
-          <h1 className="hero-title mt-4 text-balance font-semibold tracking-tight text-white" style={{ '--d': '40ms' }}>
-            <span className="gradient-text">{profile.name}</span> builds <span className="whitespace-nowrap">real-time</span> apps,{' '}
-            <span className="whitespace-nowrap">role-based</span> platforms and AI tools.
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg" style={{ '--d': '80ms' }}>
-            Full-stack developer and B.Tech CSE student at LPU. My latest: an incident handoff platform for on-call teams, and a
-            cricket app that never misses a ball.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3" style={{ '--d': '120ms' }}>
-            <a href="#projects" className="btn-primary">
-              View my work <ArrowDown className="h-4 w-4" />
-            </a>
-            <a href={profile.resume} download="Krish_Taliyan_Resume.pdf" className="btn-ghost">
-              <DownloadIcon className="h-4 w-4" /> Resume
-            </a>
-            <div className="flex items-center">
-              {socials.map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-full text-slate-300 transition hover:text-white"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
+    <div className="relative">
+      <Browser url={p.live}>
+        <DesktopShot src={p.desktop} alt={p.desktopAlt} sizes={sizes} eager={eager} />
+      </Browser>
+      {p.phone && (
+        <Phone className="absolute -bottom-[14%] -left-[5%] w-[20%]">
+          <PhoneShot src={p.phone} alt={p.phoneAlt} sizes="10vw" eager={eager} />
+        </Phone>
+      )}
+    </div>
+  )
+}
+
+/** Pointing at a project name brings up its screen and turns the whole background to its colours. */
+export default function Hero() {
+  const [on, setOn] = useState(0)
+  const stage = useRef(null)
+
+  const pick = (i) => {
+    setOn(i)
+    previewScene(featured[i].scene)
+  }
+  const tilt = (e) => {
+    if (e.pointerType !== 'mouse' || !stage.current) return
+    stage.current.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3))
+    stage.current.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3))
+  }
+
+  return (
+    <section id="home" data-scene="home" onPointerMove={tilt} className="relative overflow-hidden pb-20 pt-24 lg:min-h-[100svh] lg:pb-10">
+      <div className="container-x">
+        <h1 className="display hero-name text-white">
+          {/* One word per line on phones, set here so the line break does not move while the letters widen. */}
+          <span className="block sm:inline">{firstName}</span> <span className="block sm:inline">{lastName}</span>
+        </h1>
+        <div className="mt-7 grid gap-12 md:mt-7 md:grid-cols-[1fr_1.25fr] md:gap-8 lg:gap-14">
+          <div className="text-shade relative z-10">
+            <p className="max-w-md text-lg leading-relaxed text-slate-100 sm:text-xl">
+              Full-stack developer. I build live apps where everyone has to see the same thing at the same moment.
+            </p>
+            <p className="mt-3 text-[15px] text-slate-300">{profile.openTo}</p>
+
+            <ul className="mt-7" onPointerLeave={() => previewScene(null)}>
+              {featured.map((p, i) => (
+                <li key={p.slug} style={{ '--accent': p.accent }}>
+                  <a
+                    href={`#${p.slug}`}
+                    aria-current={on === i ? 'true' : undefined}
+                    onPointerEnter={() => pick(i)}
+                    onFocus={() => pick(i)}
+                    className="hero-pick block py-1.5 text-2xl font-semibold tracking-tight lg:text-[1.65rem]"
+                  >
+                    {p.title}
+                  </a>
+                </li>
               ))}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn bg-white text-ink-950 hover:bg-slate-200">
+                View my work <ArrowDown className="h-4 w-4" />
+              </a>
+              <a href={profile.resume} download="Krish_Taliyan_Resume.pdf" className="btn-ghost">
+                <DownloadIcon className="h-4 w-4" /> Resume
+              </a>
+              <div className="flex items-center">
+                {socials.map(({ href, icon: Icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="grid h-11 w-11 place-items-center rounded-full text-slate-200 transition hover:text-white"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-          {profile.availability?.todo ? (
-            <Todo note={profile.availability} className="mt-5" />
-          ) : (
-            <p className="mt-6 text-sm text-slate-400">{profile.availability}</p>
-          )}
-        </div>
 
-        {/* Phones and tablets get the same composition as one picture: stacked, tilted, rounded
-            layers are slow to paint there. Rebuild it if the hero screenshots change (see README). */}
-        <div className="-mx-3 sm:mx-auto sm:w-full sm:max-w-[46rem] lg:hidden">
-          <Img
-            src={`${import.meta.env.BASE_URL}media/hero`}
-            widths={[480, 800, 1200]}
-            width={1200}
-            height={960}
-            sizes="(min-width: 768px) 736px, 100vw"
-            alt={`Portrait of ${profile.name} beside three app screens: ${opsrelay.desktopAlt}; ${krikbuzz.desktopAlt}; ${krikbuzz.phoneAlt}`}
-            eager
-            skip={LARGE}
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Product composition */}
-        <Parallax amount={14} className="hidden lg:block">
-          <div className="hero-stage relative mx-auto w-full max-w-[min(100%,98svh)]">
-            <div className="hero-plane relative aspect-[1/0.86]">
-              <div className="hero-layer left-[13%] top-0 w-[92%]">
-                <div style={{ '--d': '60ms' }}>
-                  <Browser url={opsrelay.live}>
-                    <DesktopShot src={opsrelay.desktop} alt={opsrelay.desktopAlt} sizes="48vw" eager skip={SMALL} />
-                  </Browser>
-                </div>
+          <div ref={stage} className="stage relative aspect-[16/11] w-full self-start" aria-live="off">
+            {featured.map((p, i) => (
+              <div key={p.slug} className="stage-item" data-on={on === i} style={{ '--accent': p.accent, '--accent2': p.accent2 }}>
+                <StageItem p={p} eager={i === 0} />
               </div>
-              <div className="hero-layer left-0 top-[36%] w-[76%]" style={{ '--z': '50px' }}>
-                <div style={{ '--d': '160ms' }}>
-                  <Browser url={krikbuzz.live}>
-                    <DesktopShot src={krikbuzz.desktop} alt={krikbuzz.desktopAlt} sizes="40vw" eager skip={SMALL} />
-                  </Browser>
-                </div>
-              </div>
-              <div className="hero-layer right-[1%] top-[37%] w-[23%]" style={{ '--z': '110px' }}>
-                <div style={{ '--d': '260ms' }}>
-                  <Phone>
-                    <PhoneShot src={krikbuzz.phone} alt={krikbuzz.phoneAlt} sizes="13vw" eager skip={SMALL} />
-                  </Phone>
-                </div>
-              </div>
-            </div>
-            <figure className="absolute left-0 top-[3%] w-[19%] overflow-hidden rounded-2xl border border-white/20 bg-ink-800 shadow-lg shadow-black/60">
-              <Img
-                src={`${import.meta.env.BASE_URL}media/profile`}
-                widths={[240, 480]}
-                width={480}
-                height={600}
-                sizes="10vw"
-                alt="Portrait of Krish Taliyan"
-                eager
-                skip={SMALL}
-                className="block h-auto w-full"
-              />
-            </figure>
+            ))}
           </div>
-        </Parallax>
+        </div>
       </div>
     </section>
   )

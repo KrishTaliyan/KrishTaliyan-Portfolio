@@ -64,7 +64,7 @@ export const routes = [
       jsonLd: person,
     }),
   },
-  ...featured.map((p) => ({
+  ...featured.filter((p) => p.caseStudy !== false).map((p) => ({
     file: `work/${p.slug}/index.html`,
     page: 'case',
     slug: p.slug,

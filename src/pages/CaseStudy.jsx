@@ -5,8 +5,10 @@ import { Browser, DesktopShot, Loop, Phone, PhoneShot } from '../components/Medi
 import Page from '../components/Page'
 import Reveal from '../components/Reveal'
 import Todo from '../components/Todo'
-import { featured } from '../data'
+import { featured as allFeatured } from '../data'
 import { casePath, sectionHref } from '../routes'
+
+const featured = allFeatured.filter((p) => p.caseStudy !== false)
 
 function Section({ title, children }) {
   return (
@@ -69,12 +71,12 @@ export default function CaseStudy({ slug }) {
 
   return (
     <Page>
-      <article style={{ '--accent': p.accent, '--accent2': p.accent2 }}>
+      <article data-scene={p.scene} className="bg-ink-950/50" style={{ '--accent': p.accent, '--accent2': p.accent2 }}>
         <header className="container-x pb-14 pt-28 sm:pt-36">
           <a href={sectionHref('projects', false)} className="link min-h-11">
             All projects
           </a>
-          <h1 className="mt-4 text-5xl font-semibold tracking-tight text-white sm:text-7xl">{p.title}</h1>
+          <h1 className="display mt-4 text-5xl text-white sm:text-8xl">{p.title}</h1>
           <p className="mt-4 text-xl font-medium sm:text-2xl" style={{ color: 'var(--accent)' }}>
             {c.intro}
           </p>

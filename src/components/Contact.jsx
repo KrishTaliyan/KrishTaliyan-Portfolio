@@ -77,13 +77,15 @@ export default function Contact() {
   const loading = status === 'loading'
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
-      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-        <div>
-          <h2 id="contact-title" className="heading">
-            Let&apos;s talk
-          </h2>
-          <p className="lede mt-5">Hiring for an internship or a full-time role? Send me a message, or write to me directly.</p>
+    <section data-scene="contact" id="contact" className="section" aria-labelledby="contact-title">
+      <div className="container-x">
+        <h2 id="contact-title" className="heading contact-heading">
+          Let&apos;s talk
+        </h2>
+      </div>
+      <div className="container-x mt-10 grid gap-12 sm:mt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+        <div className="text-shade relative z-10">
+          <p className="lede">Hiring for an internship or a full-time role? Send me a message, or write to me directly.</p>
           <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {channels.map((c) => (
               <li key={c.label} className="flex items-center gap-4">

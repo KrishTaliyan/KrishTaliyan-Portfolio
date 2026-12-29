@@ -12,7 +12,8 @@ Personal portfolio built with **React 19, Vite and Tailwind CSS**, deployed to G
 | Resume | `public/Krish_Taliyan_Resume.pdf` |
 | Screenshots and demo loops | `public/media/` |
 
-Content still to be filled in is written as `todo('…')` and shows as an amber TODO on the page.
+Content still to be filled in is written as `todo('…')` and shows as an amber TODO in
+`npm run dev`. It never appears on the published site.
 Find them all with `git grep -nE "todo\('|draft: true|web3formsKey = ''" src`.
 
 ### Contact form
@@ -26,9 +27,18 @@ visitor's email app instead.
 Images are WebP at several widths, named `<name>-<width>.webp`. Desktop screenshots need 640, 1040 and
 1600 px wide versions (16:10). Phone screenshots need 260 and 520 px (390 × 844).
 
-Below 1024 px the hero shows `hero-480/800/1200.webp`, one picture of the desktop composition, because the
-live 3D version is slow on phones. If the OpsRelay or Krikbuzz screenshots change, capture the desktop hero
-again with a transparent background (5:4) and replace those three files.
+### Animated background and hero
+
+`src/lib/signalField.js` draws the light threads with plain WebGL. Each project has its own colours in
+`SCENES`. A section picks its colours with `data-scene`, and pointing at a project name in the hero
+previews them. The background draws fewer pixels when a device is slow, stops when the tab is hidden, and
+is a still picture for visitors who prefer less motion. If threads run behind a paragraph, add
+`text-shade relative z-10` to its wrapper.
+
+### Private repositories
+
+A project with `codePublic: false` in `src/data.js` has no Code button. Delete that line once its repository
+is public.
 
 ## Run locally
 

@@ -1,10 +1,9 @@
 import { moreProjects } from '../data'
 import { ArrowUpRight, GithubIcon } from './Icons'
-import { Img, Phone, PhoneShot } from './Media'
+import { Img } from './Media'
 import Reveal from './Reveal'
-import Todo from './Todo'
 
-const [nearbitez, ...rest] = moreProjects
+const rest = moreProjects
 
 function Links({ p }) {
   return (
@@ -36,39 +35,16 @@ const Title = ({ p }) => (
 )
 
 export default function MoreProjects() {
-  const p = nearbitez
   return (
-    <section id="more" className="section" aria-labelledby="more-title">
+    <section data-scene="quiet" id="more" className="section" aria-labelledby="more-title">
       <div className="container-x">
         <h2 id="more-title" className="heading">
           More projects
         </h2>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.35fr]">
-          <Reveal className="panel flex flex-col overflow-hidden">
-            <div className="p-6 sm:p-8">
-              <Title p={p} />
-              <p className="mt-4 text-[15px] leading-relaxed text-slate-300">{p.description}</p>
-              <p className="mt-4 text-sm text-slate-300">{p.credit}</p>
-              <Todo note={p.note} className="mt-3" />
-              <p className="mt-4 text-sm text-slate-400">{p.tags.join(' · ')}</p>
-              <div className="mt-2">
-                <Links p={p} />
-              </div>
-              <p className="mt-2 text-sm text-slate-400">Screenshots show sample restaurants.</p>
-            </div>
-            <div className="mt-auto flex max-h-96 items-start justify-center gap-5 overflow-hidden px-8">
-              {p.phones.map((src, i) => (
-                <Phone key={src} className={`w-[42%] max-w-[13rem] shrink-0 ${i ? 'mt-10' : ''}`}>
-                  <PhoneShot src={src} alt={i ? 'NearBitez restaurant list on a phone' : 'NearBitez home screen on a phone'} sizes="210px" />
-                </Phone>
-              ))}
-            </div>
-          </Reveal>
-
-          <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
+                  <ul className="text-shade relative z-10 mt-12 grid gap-x-14 lg:grid-cols-2">
             {rest.map((r) => (
-              <Reveal as="li" key={r.title} className="grid flex-1 gap-x-6 gap-y-4 py-6 sm:grid-cols-[13rem_1fr] sm:items-center">
+              <Reveal as="li" key={r.title} className="grid gap-x-6 gap-y-4 border-t border-white/15 py-8 sm:grid-cols-[13rem_1fr] sm:items-center">
                 <Img
                   src={r.image}
                   widths={[420, 840]}
@@ -86,7 +62,6 @@ export default function MoreProjects() {
               </Reveal>
             ))}
           </ul>
-        </div>
       </div>
     </section>
   )

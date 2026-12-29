@@ -3,14 +3,9 @@ import { prefersReducedMotion } from '../hooks'
 import { clamp, useScrollFrame } from '../lib/scroll'
 import { PauseIcon, PlayIcon } from './Icons'
 
-const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
-
-/**
- * Responsive WebP. `src` has no extension: files are named `<src>-<width>.webp`.
- * `skip` is a media query for screens where the image is hidden, so they never download it.
- */
-export function Img({ src, widths, width, height, sizes, alt, eager = false, skip, className = '' }) {
-  const img = (
+/** Responsive WebP. `src` has no extension: files are named `<src>-<width>.webp`. */
+export function Img({ src, widths, width, height, sizes, alt, eager = false, className = '' }) {
+  return (
     <img
       src={`${src}-${widths.at(-1)}.webp`}
       srcSet={widths.map((w) => `${src}-${w}.webp ${w}w`).join(', ')}
@@ -23,13 +18,6 @@ export function Img({ src, widths, width, height, sizes, alt, eager = false, ski
       decoding="async"
       className={className}
     />
-  )
-  if (!skip) return img
-  return (
-    <picture>
-      <source media={skip} srcSet={BLANK} />
-      {img}
-    </picture>
   )
 }
 
@@ -125,6 +113,26 @@ export function Loop({ src, still, label, buttonClass = 'left-3' }) {
         {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
       </button>
     </>
+  )
+}
+
+/** Lays a screen back in 3D while it enters, and stands it up by the time it reaches the middle. */
+export function Rise({ className = '', children }) {
+  const outer = useRef(null)
+  const inner = useRef(null)
+  useScrollFrame(() => {
+    if (!inner.current || prefersReducedMotion()) return
+    const top = outer.current.getBoundingClientRect().top / innerHeight
+    if (top > 1.4) return
+    const r = clamp((top - 0.3) / 0.65)
+    inner.current.style.setProperty('--r', (r * r).toFixed(3))
+  })
+  return (
+    <div ref={outer} className={className}>
+      <div ref={inner} className="rise">
+        {children}
+      </div>
+    </div>
   )
 }
 

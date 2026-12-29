@@ -40,12 +40,12 @@ export default function Navbar({ onHome = false }) {
     <header
       onFocus={() => setHidden(false)}
       className={`fixed inset-x-0 top-0 z-50 border-b transition duration-300 ${hidden && !open ? '-translate-y-full' : ''} ${
-        scrolled || open ? 'border-white/10 bg-ink-950/90 backdrop-blur-md' : 'border-transparent'
+        open ? 'border-white/10 bg-ink-950/95 backdrop-blur-md' : scrolled ? 'border-white/10 bg-ink-950/70 backdrop-blur-md' : 'border-transparent'
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
         <a href={onHome ? '#home' : homePath} className="flex min-h-11 items-center gap-2.5 font-semibold text-white">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-mint-400 to-iris-400 text-sm font-bold text-ink-950" aria-hidden="true">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-sm font-bold text-ink-950" aria-hidden="true">
             KT
           </span>
           {profile.name}

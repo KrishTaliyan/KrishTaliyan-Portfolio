@@ -1,10 +1,11 @@
 import { featured } from '../data'
 import { casePath } from '../routes'
 import { ArrowRight, ArrowUpRight, GithubIcon } from './Icons'
-import { Browser, DesktopShot, Loop, Parallax, Phone, PhoneShot } from './Media'
+import Flow from './Flow'
+import { Browser, DesktopShot, Loop, Parallax, Phone, PhoneShot, Rise } from './Media'
 import Reveal from './Reveal'
 
-const [opsrelay, krikbuzz, finscout] = featured
+const [opsrelay, krikbuzz, finscout, nearbitez, email] = featured
 
 const accent = (p) => ({ '--accent': p.accent, '--accent2': p.accent2 })
 
@@ -17,7 +18,7 @@ export function ProjectLinks({ p, caseLink = true }) {
         </span>
         <ArrowUpRight className="h-4 w-4" />
       </a>
-      {caseLink && (
+      {caseLink && p.caseStudy !== false && (
         <a href={casePath(p.slug)} className="btn-ghost">
           <span>
             <span className="sr-only">{p.title} </span>Case study
@@ -25,12 +26,14 @@ export function ProjectLinks({ p, caseLink = true }) {
           <ArrowRight className="h-4 w-4" />
         </a>
       )}
-      <a href={p.code} target="_blank" rel="noreferrer" className="btn text-slate-200 hover:text-white">
-        <GithubIcon className="h-4 w-4" />
-        <span>
-          Code<span className="sr-only"> for {p.title}</span>
-        </span>
-      </a>
+      {p.codePublic !== false && (
+        <a href={p.code} target="_blank" rel="noreferrer" className="btn text-slate-200 hover:text-white">
+          <GithubIcon className="h-4 w-4" />
+          <span>
+            Code<span className="sr-only"> for {p.title}</span>
+          </span>
+        </a>
+      )}
       {p.liveNote && (
         <span className="rounded-full border px-3 py-1 text-xs font-medium" style={{ color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 45%, transparent)' }}>
           {p.liveNote}
@@ -47,7 +50,7 @@ function Meta({ p }) {
       <span aria-hidden="true"> · </span>
       {p.date}
       <span aria-hidden="true"> · </span>
-      {p.role}
+      {p.role ?? p.category}
     </p>
   )
 }
@@ -64,16 +67,18 @@ function OpsRelay() {
   const p = opsrelay
   return (
     <article
-      style={{ ...accent(p), background: 'radial-gradient(60rem 36rem at 78% 8%, rgba(251,146,60,.13), transparent 70%), linear-gradient(180deg, #04211f, #061413 60%, #07080c)' }}
+      id={p.slug}
+      data-scene={p.scene}
+      style={accent(p)}
       className="overflow-hidden py-20 sm:py-28"
     >
       <div className="container-x">
         <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <Meta p={p} />
-            <h3 className="mt-4 text-5xl font-semibold tracking-tight text-white sm:text-7xl">{p.title}</h3>
+            <h3 className="display mt-4 text-5xl text-white sm:text-7xl lg:text-8xl">{p.title}</h3>
           </div>
-          <div>
+          <div className="text-shade relative z-10">
             <p className="text-lg leading-relaxed text-slate-200">{p.summary}</p>
             <div className="mt-6">
               <ProjectLinks p={p} />
@@ -82,9 +87,9 @@ function OpsRelay() {
         </Reveal>
 
         <div className="relative mt-14 sm:mt-16">
-          <Reveal className="lg:mr-[9%]">
+          <Rise className="lg:mr-[9%]">
             <Screen p={p} sizes="(min-width: 1312px) 1080px, 90vw" />
-          </Reveal>
+          </Rise>
           <Parallax amount={26} className="absolute -bottom-10 right-0 w-[24%] sm:w-[19%]">
             <Phone>
               <PhoneShot src={p.phone} alt={p.phoneAlt} sizes="(min-width: 1312px) 230px, 22vw" />
@@ -92,7 +97,7 @@ function OpsRelay() {
           </Parallax>
         </div>
 
-        <Reveal as="dl" className="mt-20 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal as="dl" className="text-shade relative z-10 mt-20 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {p.highlights.map(([t, d], i) => (
             <div key={t} className="border-t pt-4" style={{ borderColor: i % 2 ? 'rgba(251,146,60,.5)' : 'rgba(45,212,191,.5)' }}>
               <dt className="font-semibold text-white">{t}</dt>
@@ -100,7 +105,7 @@ function OpsRelay() {
             </div>
           ))}
         </Reveal>
-        <div className="mt-10">
+        <div className="text-shade relative z-10 mt-10 w-fit">
           <Stack p={p} />
         </div>
       </div>
@@ -113,13 +118,15 @@ function Krikbuzz() {
   const p = krikbuzz
   return (
     <article
-      style={{ ...accent(p), background: 'radial-gradient(46rem 40rem at 82% 40%, rgba(198,255,51,.12), transparent 70%), linear-gradient(180deg, #07080c, #06190d 25%, #04120a 80%, #07080c)' }}
+      id={p.slug}
+      data-scene={p.scene}
+      style={accent(p)}
       className="overflow-hidden py-20 sm:py-28"
     >
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
-        <Reveal>
+        <Reveal className="text-shade relative z-10">
           <Meta p={p} />
-          <h3 className="mt-4 text-5xl font-semibold tracking-tight text-white sm:text-6xl">{p.title}</h3>
+          <h3 className="display mt-4 text-5xl text-white sm:text-6xl">{p.title}</h3>
           <p className="mt-5 text-lg leading-relaxed text-slate-200">{p.summary}</p>
           <ul className="mt-8 space-y-3">
             {p.highlights.map(([t, d]) => (
@@ -140,9 +147,9 @@ function Krikbuzz() {
         </Reveal>
 
         <div className="relative pb-10 pl-[14%]">
-          <Reveal className="lg:w-[135%]">
+          <Rise className="lg:w-[135%]">
             <Screen p={p} sizes="(min-width: 1024px) 860px, 80vw" buttonClass="left-[24%] lg:left-[18%]" />
-          </Reveal>
+          </Rise>
           <Parallax amount={30} className="absolute bottom-0 left-0 w-[31%]">
             <Phone>
               <PhoneShot src={p.phone} alt={p.phoneAlt} sizes="(min-width: 1024px) 210px, 30vw" />
@@ -158,14 +165,14 @@ function Krikbuzz() {
 function FinScout() {
   const p = finscout
   return (
-    <article style={accent(p)} className="py-20 sm:py-28">
+    <article id={p.slug} data-scene={p.scene} style={accent(p)} className="py-20 sm:py-28">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <Reveal>
+        <Rise>
           <Screen p={p} sizes="(min-width: 1024px) 680px, 92vw" />
-        </Reveal>
-        <Reveal>
+        </Rise>
+        <Reveal className="text-shade relative z-10">
           <Meta p={p} />
-          <h3 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">{p.title}</h3>
+          <h3 className="display mt-4 text-4xl text-white sm:text-6xl">{p.title}</h3>
           <p className="mt-5 text-lg leading-relaxed text-slate-200">{p.summary}</p>
           <div className="mt-5">
             <Stack p={p} />
@@ -179,18 +186,66 @@ function FinScout() {
   )
 }
 
+/** NearBitez and Email Scheduler: text beside whatever best shows the product. */
+function Split({ p, flip = false, children }) {
+  return (
+    <article id={p.slug} data-scene={p.scene} style={accent(p)} className="overflow-hidden py-20 sm:py-28">
+      <div className={`container-x grid items-center gap-14 lg:gap-20 ${flip ? 'lg:grid-cols-[1fr_1.1fr]' : 'lg:grid-cols-[1.1fr_1fr]'}`}>
+        <div className={flip ? 'lg:order-2' : 'order-2 lg:order-1'}>{children}</div>
+        <Reveal className={`text-shade relative z-10 ${flip ? '' : 'order-1 lg:order-2'}`}>
+          <Meta p={p} />
+          <h3 className="display mt-4 text-4xl text-white sm:text-6xl">{p.title}</h3>
+          <p className="mt-5 text-lg leading-relaxed text-slate-200">{p.summary}</p>
+          <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {p.highlights.map(([t, d]) => (
+              <li key={t} className="text-[15px] leading-relaxed text-slate-300">
+                <strong className="block font-semibold text-white">{t}</strong>
+                <span className="block first-letter:uppercase">{d}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <ProjectLinks p={p} />
+          </div>
+          <div className="mt-6">
+            <Stack p={p} />
+          </div>
+        </Reveal>
+      </div>
+    </article>
+  )
+}
+
 export default function Featured() {
   return (
     <section id="projects" aria-labelledby="projects-title">
       <div className="container-x pb-14 pt-16">
-        <h2 id="projects-title" className="heading">
-          Featured projects
-        </h2>
-        <p className="lede mt-4">Three products you can open and use right now.</p>
+        <div className="text-shade relative z-10 w-fit">
+          <h2 id="projects-title" className="heading">
+            Featured projects
+          </h2>
+          <p className="lede mt-4">Five products, from incident response to food delivery.</p>
+        </div>
       </div>
       <OpsRelay />
       <Krikbuzz />
       <FinScout />
+      <Split p={nearbitez} flip>
+        <div className="flex items-start justify-center gap-[6%]">
+          {nearbitez.phones.map((src, i) => (
+            <Parallax key={src} amount={i ? 46 : -18} className={`w-[40%] ${i ? 'mt-[14%]' : ''}`}>
+              <Phone>
+                <PhoneShot src={src} alt={i ? 'NearBitez restaurant list on a phone' : 'NearBitez home screen on a phone'} sizes="(min-width: 1024px) 250px, 38vw" />
+              </Phone>
+            </Parallax>
+          ))}
+        </div>
+      </Split>
+      <Split p={email}>
+        <Rise>
+          <Flow steps={email.flow} className="gap-3 text-lg" />
+        </Rise>
+      </Split>
     </section>
   )
 }

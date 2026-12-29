@@ -12,6 +12,6 @@ export function matchRoute(pathname) {
   const path = pathname.replace(base, '/').replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '')
   if (path === '') return { page: 'home' }
   const slug = path.match(/^work\/([^/]+)$/)?.[1]
-  if (slug && featured.some((p) => p.slug === slug)) return { page: 'case', slug }
+  if (slug && featured.some((p) => p.slug === slug && p.caseStudy !== false)) return { page: 'case', slug }
   return { page: 'missing' }
 }

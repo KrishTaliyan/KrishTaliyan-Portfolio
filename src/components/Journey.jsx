@@ -4,12 +4,12 @@ import Reveal from './Reveal'
 
 export default function Journey() {
   return (
-    <section id="journey" className="section" aria-labelledby="journey-title">
+    <section data-scene="quiet" id="journey" className="section" aria-labelledby="journey-title">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_2fr]">
         <h2 id="journey-title" className="heading">
           Journey
         </h2>
-        <ol className="border-l border-white/15">
+        <ol className="text-shade relative z-10 border-l border-white/15">
           {timeline.map((t) => (
             <Reveal as="li" key={t.title} className="relative grid gap-x-8 gap-y-2 pb-12 pl-8 last:pb-0 sm:grid-cols-[10rem_1fr]">
               <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-ink-950" aria-hidden="true" />

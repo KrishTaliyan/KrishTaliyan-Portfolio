@@ -18,29 +18,28 @@ export default function Certifications() {
   }
 
   return (
-    <section id="certifications" className="py-16" aria-labelledby="certs-title">
+    <section data-scene="quiet" id="certifications" className="section" aria-labelledby="certs-title">
       <div className="container-x">
-        <h2 id="certs-title" className="text-2xl font-semibold tracking-tight text-white">
+        <h2 id="certs-title" className="heading">
           Certifications
         </h2>
-        <ul className="mt-6 grid gap-x-8 gap-y-5 border-t border-white/10 pt-6 md:grid-cols-3">
+        <ul className="text-shade relative z-10 mt-14 border-b border-white/15">
           {certifications.map((c) => (
-            <li key={c.title} className="flex items-start gap-4">
-              <button
-                type="button"
-                onClick={() => show(c)}
-                aria-label={`View certificate: ${c.title}`}
-                className="w-24 shrink-0 overflow-hidden rounded-md border border-white/15 transition hover:border-white/50"
-              >
-                <Img src={c.image} {...cert} sizes="96px" alt="" className="block aspect-[4/3] h-auto w-full object-cover" />
-              </button>
+            <li key={c.title} className="grid gap-x-10 gap-y-1 border-t border-white/15 py-5 md:grid-cols-[1fr_auto] md:items-center">
               <div>
-                <h3 className="text-sm font-semibold leading-snug text-white">{c.title}</h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">{c.title}</h3>
+                <p className="mt-1 text-sm text-slate-300">
                   {c.issuer} · {c.date}
                 </p>
+              </div>
+              <div className="flex gap-x-6">
+                <button type="button" onClick={() => show(c)} className="link min-h-11">
+                  <span>
+                    View certificate<span className="sr-only"> for {c.title}</span>
+                  </span>
+                </button>
                 {c.verify && (
-                  <a href={c.verify} target="_blank" rel="noreferrer" className="link min-h-9">
+                  <a href={c.verify} target="_blank" rel="noreferrer" className="link min-h-11">
                     <span>
                       Verify<span className="sr-only"> {c.title}</span>
                     </span>

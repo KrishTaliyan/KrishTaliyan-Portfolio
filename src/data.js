@@ -1,7 +1,7 @@
 // All portfolio content lives here, so updating the site means editing this one file.
 // Case study text lives in src/caseStudies.js.
 //
-// Anything set with todo('…') shows as a visible amber TODO on the page.
+// Anything set with todo('…') shows as an amber TODO in `npm run dev`. It never appears on the published site.
 // Replace the whole todo(…) call with your real value to clear it.
 const base = import.meta.env.BASE_URL
 
@@ -83,6 +83,7 @@ const media = (name) => `${base}media/${name}`
 export const featured = [
   {
     slug: 'opsrelay',
+    scene: 'opsrelay',
     title: 'OpsRelay',
     subtitle: 'Incident handoff platform',
     category: 'Full stack',
@@ -112,6 +113,7 @@ export const featured = [
   },
   {
     slug: 'krikbuzz-live',
+    scene: 'krikbuzz',
     title: 'Krikbuzz Live',
     subtitle: 'Real-time cricket fan app',
     category: 'Real time',
@@ -140,6 +142,7 @@ export const featured = [
   },
   {
     slug: 'fin-scout',
+    scene: 'finscout',
     title: 'Fin-Scout',
     subtitle: 'AI investment research',
     category: 'AI',
@@ -154,24 +157,72 @@ export const featured = [
     liveNote: 'AI demo, not financial advice',
     code: 'https://github.com/KrishTaliyan/FinScout',
     desktop: media('finscout-desktop'),
-    desktopAlt: 'Fin-Scout home page with the company search',
+    desktopAlt: 'Fin-Scout research file for Infosys, with an invest verdict and a score of 78 out of 100',
+  },
+  {
+    slug: 'nearbitez',
+    scene: 'nearbitez',
+    caseStudy: false,
+    title: 'NearBitez',
+    subtitle: 'Food ordering app',
+    category: 'Full stack',
+    date: 'Jun 2026',
+    role: 'Team project',
+    accent: '#2dd4bf',
+    accent2: '#7dd3fc',
+    summary:
+      'Food ordering from kitchens close by, with separate sides for customers, restaurant owners and admins.',
+    highlights: [
+      ['Order tracking', 'updates live over Socket.IO'],
+      ['Owner dashboard', 'for menu, orders, analytics and chat'],
+      ['Tiffin plans', 'weekly or monthly meals from a home kitchen'],
+      ['Fun Zone', 'food games that earn coupons and NearCoins'],
+      ['Installable', 'with an offline fallback'],
+      ['Sign-in', 'by email code or Google'],
+    ],
+    tags: ['React', 'React Native', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Cloudinary'],
+    live: 'https://near-bitez.vercel.app/',
+    liveNote: 'Screenshots show sample restaurants',
+    code: 'https://github.com/KrishTaliyan/Near_Bitez',
+    codePublic: false, // set to true once the repository is public
+    phones: [media('nearbitez-phone-1'), media('nearbitez-phone-2')],
+    phoneAlt: 'NearBitez on a phone',
+  },
+  {
+    slug: 'email-scheduler',
+    scene: 'email',
+    caseStudy: false,
+    title: 'Email Scheduler',
+    subtitle: 'Bulk email scheduling',
+    category: 'Backend',
+    date: 'Oct 2026',
+    accent: '#a78bfa',
+    accent2: '#fbbf6b',
+    summary:
+      'Schedule an email to as many as 1,000 people. Each one is saved, queued and sent on time, within an hourly limit you set.',
+    highlights: [
+      ['Nothing gets lost', 'PostgreSQL holds the record, so the queue can be rebuilt from it'],
+      ['No duplicate sends', 'stable job IDs and idempotency keys reject repeats'],
+      ['Shared rate limit', 'Redis keeps every worker inside one hourly window'],
+      ['Automatic retries', 'with growing delays, then a clear failed state'],
+      ['CSV import', 'addresses are cleaned and deduplicated'],
+      ['Google sign-in', 'with PKCE and an HttpOnly session cookie'],
+    ],
+    tags: ['TypeScript', 'React', 'Express', 'PostgreSQL', 'Prisma', 'BullMQ', 'Redis'],
+    live: 'https://email-scheduler-orpin-delta.vercel.app/',
+    code: 'https://github.com/KrishTaliyan/Email-Scheduler',
+    codePublic: false, // set to true once the repository is public
+    flow: [
+      ['Compose', 'Up to 1,000 recipients'],
+      ['PostgreSQL', 'One row per email'],
+      ['BullMQ', 'Waits for the send time'],
+      ['Redis limit', 'Holds the hourly cap'],
+      ['SMTP', 'Sent, or retried'],
+    ],
   },
 ]
 
 export const moreProjects = [
-  {
-    title: 'NearBitez',
-    subtitle: 'Food ordering app',
-    date: 'Jun 2026',
-    description:
-      'Food ordering for customers and restaurant owners: restaurant discovery, cart and orders, with JWT sign-in, protected routes and a separate role for each side.',
-    tags: ['React', 'React Native', 'Node.js', 'Express.js', 'MongoDB'],
-    live: 'https://near-bitez.vercel.app/',
-    code: 'https://github.com/sanjuvemula/NearBytes',
-    credit: 'Team project. Code is in the sanjuvemula/NearBytes repository.',
-    note: todo('Name your teammates and describe your part'),
-    phones: [media('nearbitez-phone-1'), media('nearbitez-phone-2')],
-  },
   {
     title: 'Startup-to-Corporate Connect',
     subtitle: 'Partnership platform',
