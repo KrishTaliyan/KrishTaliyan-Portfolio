@@ -16,16 +16,6 @@ const socials = [
 function StageItem({ p, eager }) {
   const sizes = '(min-width: 768px) 50vw, 92vw'
   if (p.flow) return <Flow steps={p.flow} className="h-full content-center" />
-  if (p.phones)
-    return (
-      <div className="flex h-full items-center justify-center gap-[5%]">
-        {p.phones.map((src, i) => (
-          <Phone key={src} className={`w-[31%] ${i ? 'mt-[9%]' : '-mt-[4%]'}`}>
-            <PhoneShot src={src} alt={i ? 'NearBitez restaurant list' : 'NearBitez home screen'} sizes="16vw" />
-          </Phone>
-        ))}
-      </div>
-    )
   return (
     <div className="relative">
       <Browser url={p.live}>
@@ -64,8 +54,9 @@ export default function Hero() {
         </h1>
         <div className="mt-7 grid gap-12 md:mt-7 md:grid-cols-[1fr_1.25fr] md:gap-8 lg:gap-14">
           <div className="text-shade relative z-10">
-            <p className="max-w-md text-lg leading-relaxed text-slate-100 sm:text-xl">
-              Full-stack developer. I build live apps where everyone has to see the same thing at the same moment.
+            <p className="text-balance text-lg font-semibold text-white sm:text-xl">{profile.role.replace(' |', '\u00a0|')}</p>
+            <p className="mt-2 max-w-md text-lg leading-relaxed text-slate-100">
+              I build live apps where everyone has to see the same thing at the same moment.
             </p>
             <p className="mt-3 text-[15px] text-slate-300">{profile.openTo}</p>
 

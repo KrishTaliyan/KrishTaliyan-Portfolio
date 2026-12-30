@@ -38,9 +38,10 @@ export default function Navbar({ onHome = false }) {
 
   return (
     <header
+      style={{ viewTransitionName: 'site-header' }}
       onFocus={() => setHidden(false)}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition duration-300 ${hidden && !open ? '-translate-y-full' : ''} ${
-        open ? 'border-white/10 bg-ink-950/95 backdrop-blur-md' : scrolled ? 'border-white/10 bg-ink-950/70 backdrop-blur-md' : 'border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b ${open ? '' : 'transition duration-300'} ${hidden && !open ? '-translate-y-full' : ''} ${
+        open ? 'border-white/10 bg-ink-950' : scrolled ? 'border-white/10 bg-ink-950/70 backdrop-blur-md' : 'border-transparent'
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
@@ -51,13 +52,13 @@ export default function Navbar({ onHome = false }) {
           {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <li key={item.id}>
               <a
                 href={sectionHref(item.id, onHome)}
                 aria-current={active === item.id ? 'true' : undefined}
-                className={`grid min-h-11 place-items-center px-3.5 text-sm transition-colors ${active === item.id ? 'text-white' : 'text-slate-300 hover:text-white'}`}
+                className={`grid min-h-11 place-items-center px-3 text-sm transition-colors ${active === item.id ? 'text-white' : 'text-slate-300 hover:text-white'}`}
               >
                 {item.label}
               </a>
@@ -73,7 +74,7 @@ export default function Navbar({ onHome = false }) {
         <button
           ref={toggle}
           type="button"
-          className="-mr-2 grid h-11 w-11 place-items-center text-white md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center text-white lg:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -83,7 +84,7 @@ export default function Navbar({ onHome = false }) {
         </button>
       </nav>
 
-      <ul id="mobile-menu" hidden={!open} className="container-x border-t border-white/10 pb-5 pt-2 md:!hidden">
+      <ul id="mobile-menu" hidden={!open} className="container-x border-t border-white/10 pb-5 pt-2 lg:!hidden">
         {nav.map((item) => (
           <li key={item.id}>
             <a href={sectionHref(item.id, onHome)} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-base text-white">

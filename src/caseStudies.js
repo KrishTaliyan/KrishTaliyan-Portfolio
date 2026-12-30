@@ -1,7 +1,66 @@
 // Case study text. Facts come from each project's README, ARCHITECTURE.md and source code.
 // Set `draft` to false once Krish has read and corrected a page: it removes the TODO note.
 
+import { todo } from './data'
+
 export const caseStudies = {
+  nearbitez: {
+    draft: true,
+    intro: 'Order from kitchens minutes away, not miles.',
+    stack: {
+      Web: 'React 19, Vite, Tailwind CSS, React Router, installable as a PWA',
+      Mobile: 'React Native with Expo',
+      Backend: 'Node.js, Express 5, Socket.IO, JSON Web Tokens, Google sign-in',
+      Data: 'MongoDB with Mongoose, Cloudinary for images',
+    },
+    problem: [
+      'Small local kitchens and tiffin services are hard to find in the big delivery apps, and food from far away arrives late and cold.',
+      'NearBitez shows kitchens close to the customer. It has to serve three groups at once: customers who order and track, restaurant owners who run a menu and a queue of orders, and admins who look after the platform.',
+    ],
+    role: todo('NearBitez is a team project. Write what you personally built, for example the web app, the API, the dashboards or the mobile app. Use a list of paragraphs, like the other case studies.'),
+    architecture: {
+      caption: 'The website and the mobile app share one API. The server works out every price and decides who may change an order.',
+      rows: [
+        [
+          { title: 'Web app', text: 'Customer, restaurant and admin' },
+          { title: 'Mobile app', text: 'React Native, same API' },
+        ],
+        [
+          { title: 'REST API', text: 'Menus, cart, checkout, rewards', key: true },
+          { title: 'Socket.IO', text: 'A private room for each user' },
+        ],
+        [
+          { title: 'MongoDB', text: 'Users, menus, orders, rewards' },
+          { title: 'Cloudinary', text: 'Food and restaurant photos' },
+        ],
+      ],
+      links: ['HTTPS + WebSocket', 'Mongoose'],
+    },
+    challenge: {
+      title: 'Placing an order exactly once',
+      body: [
+        'One tap on “Place order” changes several records: the cart is emptied, a coupon is used, reward points are spent and the order is written. A double tap, or two customers using the last coupon together, could create two orders or give a discount away twice.',
+        'Each step only succeeds if the record is still in the state the server just read. The cart can be claimed by one request, a coupon only below its usage limit, and points only while the balance covers them. The second tap finds the cart already taken and is refused.',
+        'Every finished step also records how to undo itself. If a later one fails, the server runs those in turn, so the customer gets back the cart, the coupon and the points.',
+      ],
+    },
+    decisions: [
+      ['Prices come from the menu', 'The browser sends dishes and quantities. The server looks up each price and works out the fees, tax and discounts.'],
+      ['Orders only move forward', 'A restaurant cannot skip a step. If two devices answer the same order at once, one succeeds and the other is told to refresh.'],
+      ['The server picks the live room', 'A connection joins its own updates based on its verified login, so nobody can listen to another person’s orders.'],
+      ['Live updates with a safety net', 'Status changes arrive over Socket.IO. The tracking page also checks again every few seconds, in case the connection drops.'],
+    ],
+    result: [
+      'NearBitez is live on the web. It covers the whole path of an order: find a kitchen, order, track it, and review it afterwards. Restaurants and admins have their own dashboards.',
+      'Automated tests cover the risky parts, such as double taps, shared coupons, points and who can see what.',
+    ],
+    improve: [
+      'Add online payment. Orders are cash on delivery today.',
+      'Give delivery partners a live location on the map.',
+      'Publish the Android app on the Play Store.',
+    ],
+  },
+
   opsrelay: {
     draft: true,
     intro: 'Every incident has an owner. Every handoff has context.',

@@ -97,7 +97,7 @@ void main(){
 const rgb = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 1.35)
 const flat = (s) => [...s.c.flatMap(rgb), s.gain, s.y, s.spread]
 
-export function createSignalField(canvas, { still = false, scene = 'home' } = {}) {
+export async function createSignalField(canvas, { still = false, scene = 'home' } = {}) {
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
   if (!gl) return null
 
@@ -105,13 +105,20 @@ export function createSignalField(canvas, { still = false, scene = 'home' } = {}
     const s = gl.createShader(type)
     gl.shaderSource(s, src)
     gl.compileShader(s)
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s))
     return s
   }
   const prog = gl.createProgram()
   gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT))
   gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG))
   gl.linkProgram(prog)
+  // Asking for the result too early freezes the page until the shader is compiled, so wait for it.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => setTimeout(resolve, 30))
+  }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(gl.getAttachedShaders(prog)?.map((s) => gl.getShaderInfoLog(s)).join('\n') || 'shader did not link')
+  }
   gl.useProgram(prog)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)

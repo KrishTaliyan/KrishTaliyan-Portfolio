@@ -5,7 +5,7 @@ import Todo from './Todo'
 
 const channels = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: MailIcon, copy: true },
-  { label: 'LinkedIn', value: 'in/krish-taliyan', href: profile.linkedin, icon: LinkedinIcon },
+  { label: 'LinkedIn', value: profile.linkedinLabel, href: profile.linkedin, icon: LinkedinIcon },
   { label: 'GitHub', value: 'KrishTaliyan', href: profile.github, icon: GithubIcon },
 ]
 

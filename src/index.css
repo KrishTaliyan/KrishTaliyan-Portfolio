@@ -101,24 +101,14 @@
   }
 }
 
-/* Reveal: hidden only when JavaScript is on, and fully visible within 280ms. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.28s ease-out,
-    transform 0.28s ease-out;
-}
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* Skip layout and paint for sections that are far off screen, so the page starts faster.
    scrollToId() adds .render-all first, because a jump needs every section's real height. */
-html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > article) {
+html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > :is(article, section)) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+html:not(.render-all) #featured {
+  contain-intrinsic-size: auto 1700px;
 }
 
 .terminal-scroll {
@@ -127,10 +117,6 @@ html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > art
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-  }
   .rise {
     transform: none;
   }
@@ -194,6 +180,68 @@ html:not(.render-all) :is(#main > section:not(#home, #projects), #projects > art
     font-stretch: 75%;
   }
 }
+/* ---------- NearBitez, the flagship ---------- */
+.flagship-title {
+  /* 12.7rem is the largest size at which the name fits the page width. */
+  font-size: min(15.1vw, 12.7rem);
+}
+.flagship-stage::before {
+  content: '';
+  position: absolute;
+  inset: -12% -10% 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
+}
+
+/* ---------- Project cards ---------- */
+.card-glow,
+.card-ring {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.card-glow {
+  position: absolute;
+  inset: -1.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
+}
+.card-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card-img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The same look for a mouse, the keyboard and a finger. */
+.card:is(:focus-within, :active) :is(.card-glow, .card-ring) {
+  opacity: 1;
+}
+.card:is(:focus-within, :active) .card-img {
+  transform: scale(1.06);
+}
+@media (hover: hover) {
+  .card:hover :is(.card-glow, .card-ring) {
+    opacity: 1;
+  }
+  .card:hover .card-img {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Moving between pages ---------- */
+/* Browsers without cross-document view transitions simply open the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 .hero-pick {
   color: rgba(255, 255, 255, 0.62);
   transition: color 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);

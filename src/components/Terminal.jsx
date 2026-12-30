@@ -15,13 +15,13 @@ const commands = {
     '  clear       — clear the screen',
   ],
   whoami: () => [
-    `${profile.name} — Full-Stack Developer (MERN).`,
+    `${profile.name} — ${profile.role}`,
     'I build real-time apps, role-based platforms and AI tools.',
     'B.Tech CSE student at LPU · 300+ LeetCode problems · 5★ Java on HackerRank.',
   ],
   skills: () => skillGroups.map((g) => `${g.title.padEnd(15)} ${g.items.join(', ')}`),
   projects: () => [
-    ...projects.map((p) => `• ${p.title.padEnd(28)} ${p.live}`),
+    ...projects.map((p) => `• ${p.title.padEnd(20)} ${p.liveHidden ? p.liveNote : p.live}`),
     'Tip: type "goto projects" to see them in detail.',
   ],
   education: () => timeline.filter((t) => t.kind === 'Education').map((t) => `${t.when.padEnd(20)} ${t.title}`),
@@ -65,12 +65,12 @@ export default function Terminal() {
     if (name === 'clear') return setLines([])
     if (name === 'goto') {
       const target = args[0]
-      const id = target === 'certs' ? 'certifications' : target
+      const id = target === 'certs' ? 'achievements' : target
       if (id && document.getElementById(id)) {
         scrollToId(id)
         return setLines([...next, { type: 'out', text: `Jumping to #${target}…` }])
       }
-      return setLines([...next, { type: 'err', text: 'Usage: goto home | projects | skills | journey | about | certs | contact' }])
+      return setLines([...next, { type: 'err', text: 'Usage: goto home | about | featured | projects | skills | journey | achievements | contact' }])
     }
     const fn = commands[name]
     if (!fn) return setLines([...next, { type: 'err', text: `command not found: ${name}. Type "help".` }])

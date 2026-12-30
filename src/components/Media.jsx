@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../hooks'
-import { clamp, useScrollFrame } from '../lib/scroll'
+import { clamp, useNearScrollFrame } from '../lib/scroll'
 import { PauseIcon, PlayIcon } from './Icons'
 
 /** Responsive WebP. `src` has no extension: files are named `<src>-<width>.webp`. */
@@ -120,7 +120,7 @@ export function Loop({ src, still, label, buttonClass = 'left-3' }) {
 export function Rise({ className = '', children }) {
   const outer = useRef(null)
   const inner = useRef(null)
-  useScrollFrame(() => {
+  useNearScrollFrame(outer, () => {
     if (!inner.current || prefersReducedMotion()) return
     const top = outer.current.getBoundingClientRect().top / innerHeight
     if (top > 1.4) return
@@ -140,7 +140,7 @@ export function Rise({ className = '', children }) {
 export function Parallax({ amount = 24, className = '', children }) {
   const outer = useRef(null)
   const inner = useRef(null)
-  useScrollFrame(() => {
+  useNearScrollFrame(outer, () => {
     if (!inner.current || prefersReducedMotion()) return
     const r = outer.current.getBoundingClientRect()
     if (r.bottom < -100 || r.top > innerHeight + 100) return

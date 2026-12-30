@@ -12,12 +12,13 @@ export const siteUrl = 'https://krishtaliyan.github.io/KrishTaliyan-Portfolio/'
 export const profile = {
   name: 'Krish Taliyan',
   firstName: 'Krish',
-  role: 'Full-stack developer',
+  role: 'Full Stack Developer | Software Engineer',
   resume: `${base}Krish_Taliyan_Resume.pdf`,
   email: 'krishtaliyan132@gmail.com',
   location: 'Phagwara, Punjab, India',
   github: 'https://github.com/KrishTaliyan',
-  linkedin: 'https://www.linkedin.com/in/krish-taliyan/',
+  linkedin: 'https://www.linkedin.com/in/krish-taliyan711/',
+  linkedinLabel: 'in/krish-taliyan711',
   leetcode: 'https://leetcode.com/u/KrishTaliyan/',
   hackerrank: 'https://www.hackerrank.com/profile/krishtaliyan132',
   openTo: 'Open to internships & full-time roles',
@@ -33,10 +34,11 @@ export const about = [
   'I work across the whole product: data models in MongoDB, APIs in Express, permissions checked on the server, and React interfaces that stay clear when the connection drops or the data is missing.',
 ]
 
-export const stats = [
+export const stats = [{ value: '8.14', label: 'CGPA at LPU' }]
+
+export const achievements = [
   { value: '300+', label: 'Coding problems solved', link: profile.leetcode, linkLabel: 'LeetCode' },
   { value: '5★', label: 'Gold rating in Java', link: profile.hackerrank, linkLabel: 'HackerRank' },
-  { value: '8.14', label: 'CGPA at LPU' },
 ]
 
 export const skillGroups = [
@@ -80,36 +82,56 @@ export const timeline = [
 
 const media = (name) => `${base}media/${name}`
 
+// Shown in this order everywhere: the hero list, the hero preview and the projects.
 export const featured = [
   {
-    slug: 'opsrelay',
-    scene: 'opsrelay',
-    title: 'OpsRelay',
-    subtitle: 'Incident handoff platform',
+    slug: 'nearbitez',
+    scene: 'nearbitez',
+    flagship: true, // gets the large section above the other projects
+    title: 'NearBitez',
+    subtitle: 'Food ordering app',
     category: 'Full stack',
-    date: 'Dec 2026',
-    role: 'Solo project',
+    date: 'Jun 2026',
+    role: 'Team project',
     accent: '#2dd4bf',
-    accent2: '#fb923c',
+    accent2: '#7dd3fc',
     summary:
-      'Helps on-call teams pass incidents between shifts with full context, so the next engineer knows what was ruled out and what to do next.',
+      'Food ordering from kitchens close by, with separate sides for customers, restaurant owners and admins.',
     highlights: [
-      ['Live SLA countdown', 'on every incident'],
-      ['Continuity check', 'flags missing information in a handoff'],
-      ['Fixed record', 'published handoffs keep severity, status and owner'],
-      ['Three home pages', 'for Viewer, Engineer and Administrator'],
-      ['Search with Ctrl+K', 'across incidents, handoffs, runbooks, services and people'],
-      ['Insights', 'on response time, SLA and handoff quality'],
+      ['Order tracking', 'updates live over Socket.IO'],
+      ['Owner dashboard', 'for menu, orders, analytics and chat'],
+      ['Tiffin plans', 'weekly or monthly meals from a home kitchen'],
+      ['Fun Zone', 'food games that earn coupons and NearCoins'],
+      ['Installable', 'with an offline fallback'],
+      ['Sign-in', 'by email code or Google'],
     ],
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'TanStack Query', 'Tailwind CSS', 'Vitest'],
-    live: 'https://client-mauve-beta-96.vercel.app/',
-    liveNote: 'Demo accounts available',
-    code: 'https://github.com/KrishTaliyan/OPSRELAY',
-    desktop: media('opsrelay-desktop'),
-    phone: media('opsrelay-phone'),
-    loop: media('opsrelay-loop.mp4'),
-    desktopAlt: 'OpsRelay engineer home page with the next deadline, active incidents and pending handoffs',
-    phoneAlt: 'OpsRelay on a phone',
+    tags: ['React', 'React Native', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Cloudinary'],
+    live: 'https://near-bitez.vercel.app/',
+    liveNote: 'Screenshots show sample restaurants',
+    code: 'https://github.com/KrishTaliyan/Near_Bitez',
+    codePublic: false, // set to true once the repository is public
+    desktop: media('nearbitez-desktop'),
+    phone: media('nearbitez-phone-1'),
+    phone2: media('nearbitez-phone-2'),
+    loop: media('nearbitez-loop.mp4'),
+    desktopAlt: 'NearBitez customer home page with search, cuisine filters, NearCoins and popular kitchens nearby',
+    phoneAlt: 'NearBitez home screen on a phone',
+    phone2Alt: 'NearBitez restaurant list on a phone, with ratings, delivery times and distances',
+    // Shown on the case study page.
+    screens: [
+      {
+        src: media('nearbitez-tracking'),
+        title: 'Order tracking',
+        text: 'Every step from placed to delivered, with the time it happened.',
+        alt: 'NearBitez order page showing an order being prepared, with six status steps and a timeline',
+      },
+      {
+        src: media('nearbitez-owner'),
+        title: 'Owner dashboard',
+        text: 'Incoming orders, today’s numbers and the switch that opens or closes the kitchen.',
+        alt: 'NearBitez restaurant dashboard with the order queue, today’s sales and quick actions',
+      },
+    ],
   },
   {
     slug: 'krikbuzz-live',
@@ -141,6 +163,36 @@ export const featured = [
     phoneAlt: 'Krikbuzz Live match screen on a phone',
   },
   {
+    slug: 'opsrelay',
+    scene: 'opsrelay',
+    title: 'OpsRelay',
+    subtitle: 'Incident handoff platform',
+    category: 'Full stack',
+    date: 'Dec 2026',
+    role: 'Solo project',
+    accent: '#2dd4bf',
+    accent2: '#fb923c',
+    summary:
+      'Helps on-call teams pass incidents between shifts with full context, so the next engineer knows what was ruled out and what to do next.',
+    highlights: [
+      ['Live SLA countdown', 'on every incident'],
+      ['Continuity check', 'flags missing information in a handoff'],
+      ['Fixed record', 'published handoffs keep severity, status and owner'],
+      ['Three home pages', 'for Viewer, Engineer and Administrator'],
+      ['Search with Ctrl+K', 'across incidents, handoffs, runbooks, services and people'],
+      ['Insights', 'on response time, SLA and handoff quality'],
+    ],
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'TanStack Query', 'Tailwind CSS', 'Vitest'],
+    live: 'https://opsrelay-fb78.onrender.com/',
+    liveNote: 'Demo accounts available',
+    code: 'https://github.com/KrishTaliyan/OPSRELAY',
+    desktop: media('opsrelay-desktop'),
+    phone: media('opsrelay-phone'),
+    loop: media('opsrelay-loop.mp4'),
+    desktopAlt: 'OpsRelay engineer home page with the next deadline, active incidents and pending handoffs',
+    phoneAlt: 'OpsRelay on a phone',
+  },
+  {
     slug: 'fin-scout',
     scene: 'finscout',
     title: 'Fin-Scout',
@@ -158,35 +210,6 @@ export const featured = [
     code: 'https://github.com/KrishTaliyan/FinScout',
     desktop: media('finscout-desktop'),
     desktopAlt: 'Fin-Scout research file for Infosys, with an invest verdict and a score of 78 out of 100',
-  },
-  {
-    slug: 'nearbitez',
-    scene: 'nearbitez',
-    caseStudy: false,
-    title: 'NearBitez',
-    subtitle: 'Food ordering app',
-    category: 'Full stack',
-    date: 'Jun 2026',
-    role: 'Team project',
-    accent: '#2dd4bf',
-    accent2: '#7dd3fc',
-    summary:
-      'Food ordering from kitchens close by, with separate sides for customers, restaurant owners and admins.',
-    highlights: [
-      ['Order tracking', 'updates live over Socket.IO'],
-      ['Owner dashboard', 'for menu, orders, analytics and chat'],
-      ['Tiffin plans', 'weekly or monthly meals from a home kitchen'],
-      ['Fun Zone', 'food games that earn coupons and NearCoins'],
-      ['Installable', 'with an offline fallback'],
-      ['Sign-in', 'by email code or Google'],
-    ],
-    tags: ['React', 'React Native', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Cloudinary'],
-    live: 'https://near-bitez.vercel.app/',
-    liveNote: 'Screenshots show sample restaurants',
-    code: 'https://github.com/KrishTaliyan/Near_Bitez',
-    codePublic: false, // set to true once the repository is public
-    phones: [media('nearbitez-phone-1'), media('nearbitez-phone-2')],
-    phoneAlt: 'NearBitez on a phone',
   },
   {
     slug: 'email-scheduler',
@@ -210,6 +233,8 @@ export const featured = [
     ],
     tags: ['TypeScript', 'React', 'Express', 'PostgreSQL', 'Prisma', 'BullMQ', 'Redis'],
     live: 'https://email-scheduler-orpin-delta.vercel.app/',
+    liveHidden: true, // its /auth/status request never answers. Delete this line once the backend works again.
+    liveNote: 'Live demo is offline for now',
     code: 'https://github.com/KrishTaliyan/Email-Scheduler',
     codePublic: false, // set to true once the repository is public
     flow: [
@@ -224,7 +249,8 @@ export const featured = [
 
 export const moreProjects = [
   {
-    title: 'Startup-to-Corporate Connect',
+    title: 'InnoBridge',
+    accent: '#60a5fa',
     subtitle: 'Partnership platform',
     date: 'Nov 2025',
     description: 'Startups and corporates find partners through structured profiles and a dashboard for each role.',
@@ -235,6 +261,7 @@ export const moreProjects = [
   },
   {
     title: 'PowerSense AI',
+    accent: '#34d399',
     subtitle: 'Outage dashboard',
     date: 'Feb 2026',
     description: 'Turns power-pole signals into a response path: spot the outage, send a crew and confirm the repair.',
@@ -244,7 +271,8 @@ export const moreProjects = [
     image: media('powersense'),
   },
   {
-    title: 'Hack-Verge',
+    title: 'HackVerge',
+    accent: '#2dd4bf',
     subtitle: 'Hackathon platform',
     description: 'One place to organise, run and judge a hackathon, instead of scattered forms, chats and spreadsheets.',
     tags: ['MERN', 'Dashboards'],
@@ -254,6 +282,7 @@ export const moreProjects = [
   },
   {
     title: 'AI Chatbot',
+    accent: '#a78bfa',
     subtitle: 'Voice assistant',
     description: 'A voice assistant powered by Gemini, with live conversation, a choice of voices and spoken replies.',
     tags: ['Gemini', 'Voice', 'Text to speech'],
@@ -286,13 +315,16 @@ export const certifications = [
     title: 'Solutions Architecture Job Simulation',
     date: 'Dec 2024',
     image: media('cert-aws'),
+    verify: todo('Add a public link for the AWS certificate, if Forage gives you one'),
   },
 ]
 
 export const nav = [
-  { id: 'projects', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'featured', label: 'Featured' },
+  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'journey', label: 'Journey' },
-  { id: 'about', label: 'About' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ]

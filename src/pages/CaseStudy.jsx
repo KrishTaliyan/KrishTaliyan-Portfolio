@@ -1,11 +1,12 @@
 import { caseStudies } from '../caseStudies'
-import { ProjectLinks } from '../components/Featured'
 import { ArrowRight } from '../components/Icons'
-import { Browser, DesktopShot, Loop, Phone, PhoneShot } from '../components/Media'
+import { Browser, DesktopShot, Phone, PhoneShot } from '../components/Media'
 import Page from '../components/Page'
+import { ProjectLinks, Screen } from '../components/ProjectParts'
 import Reveal from '../components/Reveal'
 import Todo from '../components/Todo'
 import { featured as allFeatured } from '../data'
+import { accentVars, sharedName } from '../lib/scene'
 import { casePath, sectionHref } from '../routes'
 
 const featured = allFeatured.filter((p) => p.caseStudy !== false)
@@ -67,16 +68,17 @@ export default function CaseStudy({ slug }) {
   const p = featured[index]
   const next = featured[(index + 1) % featured.length]
   const c = caseStudies[slug]
-  const still = <DesktopShot src={p.desktop} alt={p.desktopAlt} sizes="(min-width: 1312px) 1100px, 92vw" eager />
 
   return (
     <Page>
-      <article data-scene={p.scene} className="bg-ink-950/50" style={{ '--accent': p.accent, '--accent2': p.accent2 }}>
+      <article data-scene={p.scene} className="bg-ink-950/50" style={accentVars(p)}>
         <header className="container-x pb-14 pt-28 sm:pt-36">
           <a href={sectionHref('projects', false)} className="link min-h-11">
             All projects
           </a>
-          <h1 className="display mt-4 text-5xl text-white sm:text-8xl">{p.title}</h1>
+          <h1 className="display mt-4 w-fit text-5xl text-white sm:text-8xl" style={sharedName('title', p.slug)}>
+            {p.title}
+          </h1>
           <p className="mt-4 text-xl font-medium sm:text-2xl" style={{ color: 'var(--accent)' }}>
             {c.intro}
           </p>
@@ -87,7 +89,9 @@ export default function CaseStudy({ slug }) {
           {c.draft && <Todo note="Krish to check this draft. It was written from the project's README and code." className="mt-6" />}
 
           <div className={`relative mt-14 ${p.phone ? 'pb-8 sm:pr-[10%]' : ''}`}>
-            <Browser url={p.live}>{p.loop ? <Loop src={p.loop} still={still} label={p.title} /> : still}</Browser>
+            <div style={sharedName('shot', p.slug)}>
+              <Screen p={p} sizes="(min-width: 1312px) 1100px, 92vw" eager />
+            </div>
             {p.phone && (
               <Phone className="absolute bottom-0 right-0 w-[24%] sm:w-[19%]">
                 <PhoneShot src={p.phone} alt={p.phoneAlt} sizes="(min-width: 1312px) 230px, 22vw" />
@@ -110,9 +114,30 @@ export default function CaseStudy({ slug }) {
           <Section title="Problem">
             <Prose items={c.problem} />
           </Section>
-          <Section title="My role">
-            <Prose items={c.role} />
-          </Section>
+          {/* A role still marked todo() shows only in `npm run dev`. */}
+          {Array.isArray(c.role) ? (
+            <Section title="My role">
+              <Prose items={c.role} />
+            </Section>
+          ) : (
+            <Todo note={c.role} className="mb-12" />
+          )}
+          {p.screens && (
+            <Section title="Screens">
+              <div className="grid gap-10">
+                {p.screens.map((s) => (
+                  <figure key={s.title}>
+                    <Browser url={p.live}>
+                      <DesktopShot src={s.src} alt={s.alt} sizes="(min-width: 1024px) 820px, 92vw" />
+                    </Browser>
+                    <figcaption className="mt-4 text-base leading-relaxed text-slate-300">
+                      <strong className="font-semibold text-white">{s.title}.</strong> {s.text}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Section>
+          )}
           <Section title="Architecture">
             <Architecture a={c.architecture} />
           </Section>

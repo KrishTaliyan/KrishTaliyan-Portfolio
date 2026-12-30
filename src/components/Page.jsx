@@ -1,6 +1,11 @@
+import { LazyMotion } from 'motion/react'
+import { whenIdle } from '../hooks'
 import Footer from './Footer'
 import Navbar from './Navbar'
 import SignalField from './SignalField'
+
+const motionFeatures = () =>
+  new Promise(whenIdle).then(() => import('../lib/motionFeatures')).then((mod) => mod.default)
 
 /** Shared frame: skip link, animated background, navigation and footer. */
 export default function Page({ onHome = false, children }) {
@@ -12,7 +17,9 @@ export default function Page({ onHome = false, children }) {
       <SignalField />
       <Navbar onHome={onHome} />
       <main id="main" tabIndex={-1} className="relative outline-none">
-        {children}
+        <LazyMotion features={motionFeatures} strict>
+          {children}
+        </LazyMotion>
       </main>
       <Footer />
     </div>

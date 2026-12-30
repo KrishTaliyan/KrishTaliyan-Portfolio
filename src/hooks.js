@@ -3,6 +3,16 @@ import { useEffect, useState } from 'react'
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Runs `fn` once the browser has nothing urgent to do. Returns a function that cancels it. */
+export function whenIdle(fn) {
+  if (!window.requestIdleCallback) {
+    const id = setTimeout(fn, 300)
+    return () => clearTimeout(id)
+  }
+  const id = requestIdleCallback(fn, { timeout: 2000 })
+  return () => cancelIdleCallback(id)
+}
+
 /** Returns the id of the section currently in the middle of the viewport. */
 export function useActiveSection(ids) {
   const [active, setActive] = useState(null)

@@ -96,4 +96,28 @@ export function useScrollFrame(fn) {
   }, [])
 }
 
+/** Like useScrollFrame, but only while `target` is on or near the screen, so far-away sections are never measured. */
+export function useNearScrollFrame(target, fn) {
+  const ref = useRef(fn)
+  useEffect(() => {
+    ref.current = fn
+  })
+  useEffect(() => {
+    const cb = () => ref.current()
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return subscribers.delete(cb)
+        subscribers.add(cb)
+        cb()
+      },
+      { rootMargin: '60% 0px' },
+    )
+    io.observe(target.current)
+    return () => {
+      io.disconnect()
+      subscribers.delete(cb)
+    }
+  }, [target])
+}
+
 export const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))

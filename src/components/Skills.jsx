@@ -1,5 +1,4 @@
 import { projects, skillGroups, stats } from '../data'
-import { ArrowUpRight } from './Icons'
 import Reveal from './Reveal'
 
 const figures = [...stats, { value: projects.length, label: 'Projects built' }]
@@ -24,16 +23,11 @@ export default function Skills() {
             </Reveal>
           ))}
         </dl>
-        <ul className="text-shade relative z-10 mt-14 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+        <ul className="text-shade relative z-10 mt-14 flex flex-wrap gap-x-20 gap-y-10">
           {figures.map((s) => (
             <li key={s.label}>
               <span className="display block text-5xl text-white sm:text-7xl">{s.value}</span>
               <span className="mt-3 block text-sm text-slate-200">{s.label}</span>
-              {s.link && (
-                <a href={s.link} target="_blank" rel="noreferrer" className="link min-h-11">
-                  {s.linkLabel} <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
             </li>
           ))}
         </ul>
